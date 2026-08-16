@@ -22,5 +22,8 @@ test('serves the Persian landing page', async (t) => {
   t.after(() => server.close());
   const response = await fetch(`http://127.0.0.1:${server.address().port}/`);
   assert.equal(response.status, 200);
-  assert.match(await response.text(), /سرمایه‌گذاری/);
+  const html = await response.text();
+  assert.match(html, /سرمایه‌گذاری/);
+  assert.match(html, /href="styles\.css"/);
+  assert.match(html, /src="app\.js"/);
 });
